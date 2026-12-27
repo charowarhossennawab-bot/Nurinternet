@@ -271,56 +271,43 @@
     <div class="container box" style="max-width: 760px;">
       <h2 class="section-title">নতুন সংযোগের আবেদন</h2>
       <p class="section-sub">ফর্ম পূরণ করলে ট্র্যাকিং আইডি তৈরি হবে এবং আমাদের টিম যোগাযোগ করবে।</p>
-      <form onsubmit="submitForm(event)">
-        <label for="cname">আপনার নাম</label>
-        <input id="cname" type="text" required placeholder="যেমন: মো. করিম" />
+      <form<form id="waApplyForm" class="apply-form">
+  <label for="cname">আপনার নাম</label>
+  <input id="cname" type="text" required placeholder="যেমন: মো. করিম" />
 
-        <label for="cphone">মোবাইল নম্বর</label>
-        <input id="cphone" type="tel" required placeholder="01831767271" />
+  <label for="cphone">মোবাইল নম্বর</label>
+  <input id="cphone" type="tel" required placeholder="01831767271" />
 
-        <label for="caddr">ঠিকানা / এলাকা</label>
-        <textarea id="caddr" rows="3" required placeholder="গ্রাম/ওয়ার্ড, বাজার লিখুন"></textarea>
+  <label for="caddr">ঠিকানা / এলাকা</label>
+  <textarea id="caddr" rows="3" required placeholder="গ্রাম/ওয়ার্ড, বাজার লিখুন"></textarea>
 
-        <button class="btn btn-primary" type="submit">আবেদন জমা দিন</button>
-      </form>
-      <div id="formNotice" class="notice"></div>
-    </div>
-  </section>
+  <label for="cpackage">প্যাকেজ</label>
+  <select id="cpackage" required>
+    <option value="">প্যাকেজ নির্বাচন করুন</option>
+    <option value="Basic">Basic প্যাকেজ</option>
+    <option value="Standard">Standard প্যাকেজ</option>
+    <option value="Pro">Pro প্যাকেজ</option>
+  </select>
 
-  <footer>
-    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-      <div><strong>নূর ইন্টারনেট</strong> — হাতিয়া, নোয়াখালী</div>
-      <div>ফাইল আপলোডের আগে হেল্পলাইন, ইমেইল ও পেমেন্ট নম্বর আপডেট করে নিন।</div>
-    </div>
-  </footer>
+  <button class="btn btn-primary" type="submit">WhatsApp-এ আবেদন পাঠান</button>
+</form>
 
-  <div class="float-bar">
-    <a class="float-btn call-btn" href="tel:88+01831767271">কল করুন</a>
-    <a class="float-btn wa-btn" href="https://wa.me/88+01831767271" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
+<script>
+  document.getElementById("waApplyForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+  const waNumber = "8801831767271";
+const name = document.getElementById("cname").value.trim();
+const phone = document.getElementById("cphone").value.trim();
+const addr = document.getElementById("caddr").value.trim();
+const pkg = document.getElementById("cpackage").value;
 
-  <script>
-    function switchTab(id, btn) {
-      document.getElementById('home').style.display = id === 'home' ? 'grid' : 'none';
-      document.getElementById('corp').style.display = id === 'corp' ? 'grid' : 'none';
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-    function checkArea() {
-      const area = document.getElementById('areaSelect').value;
-      const box = document.getElementById('areaResult');
-      box.style.display = 'block';
-      box.textContent = area + ' — সংযোগ যাচাইয়ের জন্য নিচের ফর্মে আবেদন করুন অথবা হেল্পলাইনে যোগাযোগ করুন।';
-    }
-    function submitForm(e) {
-      e.preventDefault();
-      const name = document.getElementById('cname').value.trim();
-      const trackId = 'NR-' + Math.floor(100000 + Math.random() * 900000);
-      const box = document.getElementById('formNotice');
-      box.style.display = 'block';
-      box.textContent = 'ধন্যবাদ ' + name + '! আপনার আবেদন গ্রহণ করা হয়েছে। ট্র্যাকিং আইডি: ' + trackId;
-      e.target.reset();
-    }
-  </script>
-</body>
-</html>
+const text =
+  "*নতুন সংযোগের আবেদন - নূর ইন্টারনেট*\n" +
+  "নাম: " + name + "\n" +
+  "মোবাইল: " + phone + "\n" +
+  "ঠিকানা/এলাকা: " + addr + "\n" +
+  "প্যাকেজ: " + pkg;
+const url = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text);
+window.open(url, "_blank", "noopener");
+</script>
+     
