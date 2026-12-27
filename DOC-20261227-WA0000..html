@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নূর ইন্টারনেট | হাই-স্পিড ব্রডব্যান্ড ও ফাইবার সেবা</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0e1d33;
+      --panel-2: #132744;
+      --text: #eef6ff;
+      --muted: #9fb4cc;
+      --accent: #06b6d4;
+      --accent-2: #38bdf8;
+      --border: rgba(148, 163, 184, 0.2);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 17, 31, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-size: 1.35rem; font-weight: 700; color: var(--accent-2); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 64px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(6, 182, 212, 0.4);
+      color: var(--accent-2); padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 24px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #04131d; }
+    .btn-ghost { background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+
+    .status-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .status-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .status-row:last-child { border-bottom: none; }
+    .ok { color: var(--ok); font-weight: 600; }
+
+    section { padding: 48px 0; }
+    .section-title { font-size: 1.7rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 9px 18px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); color: #04131d; border-color: transparent; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--accent-2); background: linear-gradient(180deg, var(--panel-2), var(--panel)); }
+    .speed { font-size: 1.8rem; font-weight: 700; color: var(--accent-2); margin: 8px 0; }
+    .price { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+    .card ul { list-style: none; color: var(--muted); margin-bottom: 18px; }
+    .card li { padding: 5px 0; }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+
+    input, select, textarea {
+      width: 100%; padding: 11px 13px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      margin-bottom: 12px; font-family: inherit;
+    }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 5px; }
+
+    .notice {
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0; display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.92rem;
+    }
+
+    .float-bar {
+      position: fixed; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 60;
+    }
+    .float-btn {
+      padding: 11px 16px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .call-btn { background: var(--accent-2); color: #04131d; }
+    .wa-btn { background: #16a34a; color: #fff; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">নূর ইন্টারনেট</a>
+      <nav class="nav-links">
+        <a href="#packages">প্যাকেজ</a>
+        <a href="#coverage">কভারেজ</a>
+        <a href="#payment">বিল পেমেন্ট</a>
+        <a href="#apply">নতুন সংযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">FTTH ফাইবার • BDIX কানেক্টিভিটি • ২৪/৭ সাপোর্ট</div>
+        <h1>দ্রুতগতির ও নির্ভরযোগ্য ব্রডব্যান্ড ইন্টারনেট</h1>
+        <p>হাতিয়া বাজার, নিউমার্কেট, ওসখালি, রেহানিয়া ও আশেপাশের এলাকায় নিরবচ্ছিন্ন হোম এবং কর্পোরেট ইন্টারনেট সেবা দিচ্ছে নূর ইন্টারনেট।</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#apply">নতুন সংযোগের আবেদন</a>
+          <a class="btn btn-ghost" href="#packages">প্যাকেজ দেখুন</a>
+        </div>
+      </div>
+      <div class="status-card">
+        <h3 style="margin-bottom: 12px;">নেটওয়ার্ক স্ট্যাটাস</h3>
+        <div class="status-row"><span>কোর রাউটার / আপলিংক</span><span class="ok">সচল</span></div>
+        <div class="status-row"><span>EPON / GPON OLT</span><span class="ok">স্বাভাবিক</span></div>
+        <div class="status-row"><span>BDIX ও ক্যাশ সার্ভার</span><span class="ok">হাই-স্পিড</span></div>
+        <div class="status-row"><span>হেল্পলাইন</span><span>আপনার নম্বর বসান</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="container">
+      <h2 class="section-title">ইন্টারনেট প্যাকেজসমূহ</h2>
+      <p class="section-sub">প্রয়োজন অনুযায়ী হোম বা কর্পোরেট প্যাকেজ বেছে নিন। (প্রয়োজনে রেট ও MBPS আপডেট করে নেবেন)</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('home', this)">হোম প্যাকেজ</button>
+        <button class="tab-btn" onclick="switchTab('corp', this)">কর্পোরেট / অফিস</button>
+      </div>
+
+      <div id="home" class="grid-3">
+        <div class="card">
+          <div>
+            <h3>বেসিক হোম</h3>
+            <div class="speed">১৫ Mbps</div>
+            <div class="price">৳৫০০ / মাস</div>
+            <ul>
+              <li>✓ ব্রাউজিং ও সোশ্যাল মিডিয়া</li>
+              <li>✓ লোকাল BDIX সাপোর্ট</li>
+              <li>✓ ফোন ও WhatsApp সাপোর্ট</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="#apply">সংযোগ নিন</a>
+        </div>
+        <div class="card featured">
+          <div>
+            <h3>ফ্যামিলি প্রো</h3>
+            <div class="speed">৩০ Mbps</div>
+            <div class="price">৳৮০০ / মাস</div>
+            <ul>
+              <li>✓ 4K স্ট্রিমিং ও অনলাইন ক্লাস</li>
+              <li>✓ হাই-স্পিড BDIX ও FTP</li>
+              <li>✓ অগ্রাধিকার সাপোর্ট</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="#apply">সংযোগ নিন</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>আল্ট্রা ফাইবার</h3>
+            <div class="speed">৫০ Mbps</div>
+            <div class="price">৳১২০০ / মাস</div>
+            <ul>
+              <li>✓ একাধিক ডিভাইস ও গেমিং</li>
+              <li>✓ লো-ল্যাটেন্সি রাউটিং</li>
+              <li>✓ দ্রুত ফিল্ড টেকনিশিয়ান</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="#apply">সংযোগ নিন</a>
+        </div>
+      </div>
+
+      <div id="corp" class="grid-3" style="display: none;">
+        <div class="card">
+          <div>
+            <h3>স্মল অফিস</h3>
+            <div class="speed">৪০ Mbps</div>
+            <div class="price">৳২,০০০ / মাস</div>
+            <ul>
+              <li>✓ দোকান ও ছোট অফিসের জন্য</li>
+              <li>✓ স্থিতিশীল আপটাইম</li>
+              <li>✓ ডেডিকেটেড সাপোর্ট</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="#apply">কোড/আবেদন</a>
+        </div>
+        <div class="card featured">
+          <div>
+            <h3>এন্টারপ্রাইজ লিংক</h3>
+            <div class="speed">১০০ Mbps</div>
+            <div class="price">আলোচনা সাপেক্ষে</div>
+            <ul>
+              <li>✓ রিয়েল IP ও VPN উপযোগী</li>
+              <li>✓ SLA ভিত্তিক মনিটরিং</li>
+              <li>✓ সরাসরি ইঞ্জিনিয়ার সাপোর্ট</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="#apply">কোড/আবেদন</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coverage">
+    <div class="container two-col">
+      <div class="box">
+        <h2 class="section-title">কভারেজ এরিয়া চেকার</h2>
+        <p class="section-sub">আপনার এলাকায় ফাইবার সংযোগ আছে কি না যাচাই করুন।</p>
+        <label for="areaSelect">এলাকা নির্বাচন করুন</label>
+        <select id="areaSelect">
+          <option value="হাতিয়া বাজার ও নিউমার্কেট">হাতিয়া বাজার ও নিউমার্কেট</option>
+          <option value="ওসখালি ও রেহানিয়া">ওসখালি ও রেহানিয়া</option>
+          <option value="বয়ারচর ও হরনী">বয়ারচর ও হরনী</option>
+          <option value="অন্যান্য এলাকা">অন্যান্য এলাকা</option>
+        </select>
+        <button class="btn btn-primary" onclick="checkArea()">স্ট্যাটাস দেখুন</button>
+        <div id="areaResult" class="notice"></div>
+      </div>
+
+      <div id="payment" class="box">
+        <h2 class="section-title">বিল পেমেন্ট গাইড</h2>
+        <p class="section-sub">প্রতি মাসের নির্ধারিত তারিখের মধ্যে বিল পরিশোধ করে নিরবচ্ছিন্ন সেবা রাখুন।</p>
+        <ul style="list-style: none; color: var(--muted);">
+          <li style="padding: 6px 0;">• <strong>বিকাশ / নগদ / রকেট:</strong> আপনার মার্চেন্ট বা পার্সোনাল নম্বর যুক্ত করুন</li>
+          <li style="padding: 6px 0;">• <strong>অফিস কাউন্টার:</strong> হাতিয়া বাজার ও নিউমার্কেট (২য় তলা)</li>
+          <li style="padding: 6px 0;">• <strong>রেফারেন্স:</strong> পেমেন্টের সময় ইউজার আইডি বা মোবাইল নম্বর দিন</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="container box" style="max-width: 760px;">
+      <h2 class="section-title">নতুন সংযোগের আবেদন</h2>
+      <p class="section-sub">ফর্ম পূরণ করলে ট্র্যাকিং আইডি তৈরি হবে এবং আমাদের টিম যোগাযোগ করবে।</p>
+      <form onsubmit="submitForm(event)">
+        <label for="cname">আপনার নাম</label>
+        <input id="cname" type="text" required placeholder="যেমন: মো. করিম" />
+
+        <label for="cphone">মোবাইল নম্বর</label>
+        <input id="cphone" type="tel" required placeholder="01XXXXXXXXX" />
+
+        <label for="caddr">ঠিকানা / এলাকা</label>
+        <textarea id="caddr" rows="3" required placeholder="গ্রাম/ওয়ার্ড, বাজার বা ল্যান্ডমার্ক লিখুন"></textarea>
+
+        <button class="btn btn-primary" type="submit">আবেদন জমা দিন</button>
+      </form>
+      <div id="formNotice" class="notice"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+      <div><strong>নূর ইন্টারনেট</strong> — হাতিয়া, নোয়াখালী</div>
+      <div>ফাইল আপলোডের আগে হেল্পলাইন, ইমেইল ও পেমেন্ট নম্বর আপডেট করে নিন।</div>
+    </div>
+  </footer>
+
+  <div class="float-bar">
+    <a class="float-btn call-btn" href="tel:+8801700000000">কল করুন</a>
+    <a class="float-btn wa-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      document.getElementById('home').style.display = id === 'home' ? 'grid' : 'none';
+      document.getElementById('corp').style.display = id === 'corp' ? 'grid' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function checkArea() {
+      const area = document.getElementById('areaSelect').value;
+      const box = document.getElementById('areaResult');
+      box.style.display = 'block';
+      box.textContent = area + ' — সংযোগ যাচাইয়ের জন্য নিচের ফর্মে আবেদন করুন অথবা হেল্পলাইনে যোগাযোগ করুন।';
+    }
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const trackId = 'NR-' + Math.floor(100000 + Math.random() * 900000);
+      const box = document.getElementById('formNotice');
+      box.style.display = 'block';
+      box.textContent = 'ধন্যবাদ ' + name + '! আপনার আবেদন গ্রহণ করা হয়েছে। ট্র্যাকিং আইডি: ' + trackId;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
